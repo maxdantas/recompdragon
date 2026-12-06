@@ -1,0 +1,46 @@
+app-id: io.github.maxdantas.Recompdragon
+runtime: org.kde.Platform
+runtime-version: '6.8'
+sdk: org.kde.Sdk
+base: io.qt.PySide.BaseApp
+base-version: '6.8'
+command: cobra-studio
+finish-args:
+  - --share=ipc
+  - --socket=fallback-x11
+  - --socket=wayland
+  - --device=all
+  - --filesystem=xdg-run/udev:ro
+
+modules:
+  - name: libusb
+    config-opts:
+      - --disable-static
+      - --disable-udev
+    sources:
+      - type: archive
+        url: https://github.com/libusb/libusb/releases/download/v1.0.27/libusb-1.0.27.tar.bz2
+        sha256: ffaa41d741a8a3bee244ac8e54a72ea05bf2879663c098c82fc5757853441575
+
+  - name: recompdragon
+    buildsystem: simple
+    build-commands:
+      - mkdir -p /app/share/recompdragon /app/bin
+      - cp -r cobra_m711 /app/share/recompdragon/
+      - |
+        cat > /app/bin/cobra-studio <<'EOF'
+        #!/usr/bin/env python3
+        import sys
+        sys.path.insert(0, "/app/share/recompdragon")
+        from cobra_m711.launcher import main
+        raise SystemExit(main())
+        EOF
+      - chmod 0755 /app/bin/cobra-studio
+      - ln -s /app/bin/cobra-studio /app/bin/cobra-m711
+      - install -Dm644 packaging/io.github.maxdantas.Recompdragon.desktop /app/share/applications/io.github.maxdantas.Recompdragon.desktop
+      - sed -i 's|^Exec=.*|Exec=cobra-studio|' /app/share/applications/io.github.maxdantas.Recompdragon.desktop
+      - install -Dm644 packaging/io.github.maxdantas.Recompdragon.metainfo.xml /app/share/metainfo/io.github.maxdantas.Recompdragon.metainfo.xml
+      - install -Dm644 packaging/io.github.maxdantas.Recompdragon.svg /app/share/icons/hicolor/scalable/apps/io.github.maxdantas.Recompdragon.svg
+    sources:
+      - type: dir
+        path: ../..

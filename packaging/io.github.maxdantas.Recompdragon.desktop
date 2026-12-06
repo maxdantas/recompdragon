@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Cobra Studio
+GenericName=Redragon Cobra M711 v3 Configurator
+Comment=Configure DPI, RGB lighting, brightness, speed, polling rate, and onboard profiles for Redragon Cobra M711 v3
+Exec=cobra-m711 gui
+Icon=io.github.maxdantas.Recompdragon
+Terminal=false
+Categories=Settings;HardwareSettings;Utility;
+Keywords=redragon;cobra;m711;mouse;dpi;rgb;gaming;
+StartupWMClass=cobra-m711

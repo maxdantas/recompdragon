@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+.venv/
+venv/
+
+# Build & Packaging artifacts
+build/
+dist/
+/*.spec
+*.deb
+*.rpm
+*.flatpak
+*.AppImage
+.flatpak-builder/
+repo/
+pkg/
+src/
+packaging/rpm/rpmbuild/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
