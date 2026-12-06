@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
   <id>io.github.maxdantas.Recompdragon</id>
-  <name>Cobra Studio</name>
+  <name>Recompdragon</name>
   <summary>Open-source configurator for Redragon Cobra M711 v3 gaming mouse</summary>
   <metadata_license>MIT</metadata_license>
   <project_license>MIT</project_license>
@@ -10,7 +10,7 @@
   </developer>
   <description>
     <p>
-      Cobra Studio is a reverse-engineered, open-source configurator (GUI + CLI) for the
+      Recompdragon is a reverse-engineered, open-source configurator (GUI + CLI) for the
       Redragon Cobra M711 v3 (PAW3327 / 2710-H) gaming mouse on Linux and Windows.
     </p>
     <ul>
@@ -40,7 +40,7 @@
   <releases>
     <release version="1.0.0" date="2026-12-06">
       <description>
-        <p>Initial open-source release with PAW3327 DPI support, all 8 RGB modes, Cobra Studio Qt6 GUI, and zero-dependency CLI.</p>
+        <p>Initial open-source release with PAW3327 DPI support, all 8 RGB modes, Recompdragon Qt6 GUI, and zero-dependency CLI.</p>
       </description>
     </release>
   </releases>

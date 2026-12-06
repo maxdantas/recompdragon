@@ -3,14 +3,13 @@
 Produces a standards-compliant Unix ar archive containing:
   - debian-binary (2.0)
   - control.tar.gz (control + postinst + md5sums)
-  - data.tar.gz (cobra_m711 package, /usr/bin/cobra-m711, udev rule, .desktop, metainfo, SVG icon)
+  - data.tar.gz (cobra_m711 package, /usr/bin/recompdragon & cobra-m711, udev rule, .desktop, metainfo, hicolor PNG icons)
 """
 
 from __future__ import annotations
 
 import hashlib
 import io
-import os
 import tarfile
 import time
 from pathlib import Path
@@ -76,19 +75,30 @@ def build_deb() -> Path:
             is_text = path.suffix in (".py", ".txt", ".md")
             add_file(f"usr/share/recompdragon/{rel}", path, mode=0o644, text_lf=is_text)
 
-        # /usr/bin/cobra-m711 launcher
-        launcher = (
+        # /usr/bin/cobra-m711 and /usr/bin/recompdragon launchers
+        cli_launcher = (
             "#!/usr/bin/env python3\n"
             "import sys\n"
             "sys.path.insert(0, '/usr/share/recompdragon')\n"
             "from cobra_m711.cli import main\n"
             "raise SystemExit(main())\n"
         ).encode("utf-8")
-        _add_bytes(tf, "./usr/bin/cobra-m711", launcher, mode=0o755)
-        md5_lines.append(f"{hashlib.md5(launcher).hexdigest()}  usr/bin/cobra-m711")
-        installed_bytes += len(launcher)
+        _add_bytes(tf, "./usr/bin/cobra-m711", cli_launcher, mode=0o755)
+        md5_lines.append(f"{hashlib.md5(cli_launcher).hexdigest()}  usr/bin/cobra-m711")
+        installed_bytes += len(cli_launcher)
 
-        # Desktop entry, AppStream metadata, Icon, udev rule
+        gui_launcher = (
+            "#!/usr/bin/env python3\n"
+            "import sys\n"
+            "sys.path.insert(0, '/usr/share/recompdragon')\n"
+            "from cobra_m711.launcher import main\n"
+            "raise SystemExit(main())\n"
+        ).encode("utf-8")
+        _add_bytes(tf, "./usr/bin/recompdragon", gui_launcher, mode=0o755)
+        md5_lines.append(f"{hashlib.md5(gui_launcher).hexdigest()}  usr/bin/recompdragon")
+        installed_bytes += len(gui_launcher)
+
+        # Desktop entry, AppStream metadata, hicolor PNG icons, udev rule
         add_file(
             "usr/share/applications/io.github.maxdantas.Recompdragon.desktop",
             ROOT / "packaging" / "io.github.maxdantas.Recompdragon.desktop",
@@ -101,12 +111,13 @@ def build_deb() -> Path:
             0o644,
             text_lf=True,
         )
-        add_file(
-            "usr/share/icons/hicolor/scalable/apps/io.github.maxdantas.Recompdragon.svg",
-            ROOT / "packaging" / "io.github.maxdantas.Recompdragon.svg",
-            0o644,
-            text_lf=True,
-        )
+        for sz in (32, 64, 128, 256, 512):
+            add_file(
+                f"usr/share/icons/hicolor/{sz}x{sz}/apps/io.github.maxdantas.Recompdragon.png",
+                ROOT / "packaging" / "icons" / "hicolor" / f"{sz}x{sz}" / "apps" / "io.github.maxdantas.Recompdragon.png",
+                0o644,
+                text_lf=False,
+            )
         add_file(
             "lib/udev/rules.d/99-redragon-cobra-m711.rules",
             ROOT / "linux" / "99-redragon-cobra-m711.rules",
@@ -135,7 +146,7 @@ def build_deb() -> Path:
         f"Homepage: https://github.com/maxdantas/recompdragon\n"
         f"Depends: python3 (>= 3.9), libusb-1.0-0\n"
         f"Recommends: python3-pyside6.qtwidgets | python3-pyside6\n"
-        f"Description: Open-source configurator (Cobra Studio GUI & CLI) for Redragon Cobra M711 v3\n"
+        f"Description: Open-source configurator (GUI & CLI) for Redragon Cobra M711 v3\n"
         f" Reverse-engineered Linux utility to configure DPI (200-12400 PAW3327),\n"
         f" RGB lighting modes, colors, brightness, animation speed, polling rate\n"
         f" (125-1000 Hz), and 5 onboard profiles on the Redragon Cobra M711 v3 mouse.\n"
@@ -150,6 +161,9 @@ def build_deb() -> Path:
         "fi\n"
         "if command -v update-desktop-database >/dev/null 2>&1; then\n"
         "    update-desktop-database -q /usr/share/applications || true\n"
+        "fi\n"
+        "if command -v gtk-update-icon-cache >/dev/null 2>&1; then\n"
+        "    gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor || true\n"
         "fi\n"
     ).encode("utf-8")
 

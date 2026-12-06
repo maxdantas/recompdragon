@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Build Flatpak single-file bundle (.flatpak) for Cobra Studio
+# Build Flatpak single-file bundle (.flatpak) for Recompdragon
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 OUT_DIR="${ROOT_DIR}/dist"

@@ -9,7 +9,7 @@ sudo install -Dm644 "${SCRIPT_DIR}/99-redragon-cobra-m711.rules" /etc/udev/rules
 sudo udevadm control --reload-rules
 sudo udevadm trigger
 
-echo "==> Installing cobra-m711 CLI & Cobra Studio GUI..."
+echo "==> Installing Recompdragon (CLI + GUI)..."
 if command -v pipx >/dev/null 2>&1; then
     pipx install --force "${PROJECT_DIR}[gui]"
 else
@@ -17,21 +17,20 @@ else
         || python3 -m pip install --user "${PROJECT_DIR}[gui]"
 fi
 
-DESKTOP_DIR="${HOME}/.local/share/applications"
-mkdir -p "${DESKTOP_DIR}"
-cat > "${DESKTOP_DIR}/cobra-m711.desktop" <<EOF
-[Desktop Entry]
-Name=Redragon Cobra M711 v3
-Comment=Configure DPI, RGB lighting, brightness, and polling rate
-Exec=cobra-m711 gui
-Icon=input-mouse
-Terminal=false
-Type=Application
-Categories=Settings;HardwareSettings;Utility;
-EOF
+# Install app icons (hicolor) and desktop launcher
+for sz in 32 64 128 256 512; do
+    ICON_SRC="${PROJECT_DIR}/packaging/icons/hicolor/${sz}x${sz}/apps/io.github.maxdantas.Recompdragon.png"
+    if [ -f "${ICON_SRC}" ]; then
+        install -Dm644 "${ICON_SRC}" \
+            "${HOME}/.local/share/icons/hicolor/${sz}x${sz}/apps/io.github.maxdantas.Recompdragon.png"
+    fi
+done
+
+install -Dm644 "${PROJECT_DIR}/packaging/io.github.maxdantas.Recompdragon.desktop" \
+    "${HOME}/.local/share/applications/io.github.maxdantas.Recompdragon.desktop"
 
 echo ""
 echo "Done! Unplug and replug your mouse once so the udev rule takes effect."
 echo "Then test with:"
+echo "  recompdragon"
 echo "  cobra-m711 status"
-echo "  cobra-m711 gui"

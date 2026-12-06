@@ -2,12 +2,12 @@
 pkgname=recompdragon
 pkgver=1.0.0
 pkgrel=1
-pkgdesc="Open-source configurator (Cobra Studio GUI & CLI) for Redragon Cobra M711 v3"
+pkgdesc="Open-source configurator (GUI & CLI) for Redragon Cobra M711 v3"
 arch=('any')
 url="https://github.com/maxdantas/recompdragon"
 license=('MIT')
 depends=('python' 'libusb')
-optdepends=('pyside6: Cobra Studio Qt6 graphical interface')
+optdepends=('pyside6: Recompdragon Qt6 graphical interface')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
 sha256sums=('SKIP')
 
@@ -27,12 +27,23 @@ raise SystemExit(main())
 EOF
     chmod 0755 "${pkgdir}/usr/bin/cobra-m711"
 
+    cat > "${pkgdir}/usr/bin/recompdragon" <<'EOF'
+#!/usr/bin/env python3
+import sys
+sys.path.insert(0, "/usr/share/recompdragon")
+from cobra_m711.launcher import main
+raise SystemExit(main())
+EOF
+    chmod 0755 "${pkgdir}/usr/bin/recompdragon"
+
     install -Dm644 packaging/io.github.maxdantas.Recompdragon.desktop \
         "${pkgdir}/usr/share/applications/io.github.maxdantas.Recompdragon.desktop"
     install -Dm644 packaging/io.github.maxdantas.Recompdragon.metainfo.xml \
         "${pkgdir}/usr/share/metainfo/io.github.maxdantas.Recompdragon.metainfo.xml"
-    install -Dm644 packaging/io.github.maxdantas.Recompdragon.svg \
-        "${pkgdir}/usr/share/icons/hicolor/scalable/apps/io.github.maxdantas.Recompdragon.svg"
+    for sz in 32 64 128 256 512; do
+        install -Dm644 "packaging/icons/hicolor/${sz}x${sz}/apps/io.github.maxdantas.Recompdragon.png" \
+            "${pkgdir}/usr/share/icons/hicolor/${sz}x${sz}/apps/io.github.maxdantas.Recompdragon.png"
+    done
     install -Dm644 linux/99-redragon-cobra-m711.rules \
         "${pkgdir}/usr/lib/udev/rules.d/99-redragon-cobra-m711.rules"
     install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"

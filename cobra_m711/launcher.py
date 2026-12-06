@@ -1,4 +1,4 @@
-"""Standalone executable entry point for Cobra Studio (GUI by default, CLI if args given)."""
+"""Standalone executable entry point for Recompdragon (GUI by default, CLI if args given)."""
 
 from __future__ import annotations
 

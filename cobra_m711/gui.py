@@ -1,12 +1,4 @@
-"""OpenLogi-inspired modern Qt6 (PySide6) Studio GUI for Redragon Cobra M711 v3.
-
-Features:
-- Real Redragon Cobra M711 v3 product image with live 30 FPS animated RGB underglow
-- Interactive OpenLogi-style callout pins (click DPI buttons or RGB strip to jump tabs)
-- Dark & Light studio themes
-- Full Pointer/DPI (including optional independent X/Y), Lighting/RGB, Polling Rate,
-  and 5-Profile onboard memory management
-"""
+"""OpenLogi-inspired modern Qt6 (PySide6) GUI for Recompdragon (Redragon Cobra M711 v3)."""
 
 from __future__ import annotations
 
@@ -40,6 +32,7 @@ def _resolve_assets_dir() -> Path:
 
 ASSETS_DIR = _resolve_assets_dir()
 MOUSE_PNG = ASSETS_DIR / "cobra_m711.png"
+LOGO_PNG = ASSETS_DIR / "logo.png"
 
 CURATED_COLORS: Tuple[Tuple[str, str], ...] = (
     ("Redragon Red", "#e63946"),
@@ -390,7 +383,7 @@ def _import_pyside6():
         return QtCore, QtGui, QtWidgets
     except ImportError as exc:
         raise ImportError(
-            "PySide6 is required for the Studio GUI. Install it with:\n"
+            "PySide6 is required for the Recompdragon GUI. Install it with:\n"
             "  pip install PySide6"
         ) from exc
 
@@ -401,6 +394,7 @@ def _create_studio_window(initial_state: Optional[MouseState] = None):
     from PySide6.QtGui import (
         QColor,
         QFont,
+        QIcon,
         QLinearGradient,
         QPainter,
         QPainterPath,
@@ -707,10 +701,12 @@ def _create_studio_window(initial_state: Optional[MouseState] = None):
             p.setPen(QColor(t["text"]))
             p.drawText(QRectF(rect.left() + 12, rect.top() + 23, rect.width() - 20, 18), Qt.AlignVCenter | Qt.AlignLeft, subtitle)
 
-    class CobraStudioWindow(QMainWindow):
+    class RecompdragonWindow(QMainWindow):
         def __init__(self, preloaded_state: Optional[MouseState] = None):
             super().__init__()
-            self.setWindowTitle("Cobra Studio — Redragon Cobra M711 v3")
+            self.setWindowTitle("Recompdragon — Redragon Cobra M711 v3")
+            if LOGO_PNG.exists():
+                self.setWindowIcon(QIcon(str(LOGO_PNG)))
             self.resize(1180, 710)
             self.setMinimumSize(1080, 640)
 
@@ -757,13 +753,20 @@ def _create_studio_window(initial_state: Optional[MouseState] = None):
             sb_lay.setContentsMargins(16, 18, 16, 16)
             sb_lay.setSpacing(14)
 
-            # Brand header
+            # Brand header with real Recompdragon logo
             brand_row = QHBoxLayout()
-            brand_dot = QLabel("●")
-            brand_dot.setStyleSheet("color: #e63946; font-size: 16px;")
-            brand_txt = QLabel("COBRA STUDIO")
-            brand_txt.setStyleSheet("font-size: 14px; font-weight: 800; letter-spacing: 1.2px;")
-            brand_row.addWidget(brand_dot)
+            brand_row.setSpacing(10)
+            brand_logo = QLabel()
+            if LOGO_PNG.exists():
+                brand_logo.setPixmap(
+                    QPixmap(str(LOGO_PNG)).scaled(28, 28, Qt.KeepAspectRatio, Qt.SmoothTransformation)
+                )
+            else:
+                brand_logo.setText("●")
+                brand_logo.setStyleSheet("color: #e63946; font-size: 16px;")
+            brand_txt = QLabel("RECOMPDRAGON")
+            brand_txt.setStyleSheet("font-size: 14px; font-weight: 800; letter-spacing: 1.0px;")
+            brand_row.addWidget(brand_logo)
             brand_row.addWidget(brand_txt)
             brand_row.addStretch()
             sb_lay.addLayout(brand_row)
@@ -1621,12 +1624,15 @@ def _create_studio_window(initial_state: Optional[MouseState] = None):
             except Exception as exc:
                 QMessageBox.critical(self, "Apply Failed", str(exc))
 
-    return CobraStudioWindow(preloaded_state=initial_state)
+    return RecompdragonWindow(preloaded_state=initial_state)
 
 
 def launch_gui() -> None:
-    _, _, QtWidgets = _import_pyside6()
+    _, QtGui, QtWidgets = _import_pyside6()
     app = QtWidgets.QApplication.instance() or QtWidgets.QApplication(sys.argv)
+    app.setApplicationName("Recompdragon")
+    if LOGO_PNG.exists():
+        app.setWindowIcon(QtGui.QIcon(str(LOGO_PNG)))
     win = _create_studio_window()
     win.show()
     app.exec()

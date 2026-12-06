@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "cobra-m711"
 version = "1.0.0"
-description = "Open-source Linux & Windows configurator (Cobra Studio GUI + CLI) for Redragon Cobra M711 v3 (PAW3327 / 2710-H) gaming mouse"
+description = "Open-source Linux & Windows configurator (GUI + CLI) for Redragon Cobra M711 v3 (PAW3327 / 2710-H) gaming mouse"
 readme = "README.md"
 license = "MIT"
 authors = [
@@ -33,6 +33,7 @@ Repository = "https://github.com/maxdantas/recompdragon"
 Issues = "https://github.com/maxdantas/recompdragon/issues"
 
 [project.scripts]
+recompdragon = "cobra_m711.launcher:main"
 cobra-m711 = "cobra_m711.cli:main"
 
 [tool.setuptools.packages.find]

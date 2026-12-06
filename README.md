@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="packaging/io.github.maxdantas.Recompdragon.svg" alt="Cobra Studio Icon" width="96" />
+<img src="logo.png" alt="Recompdragon Logo" width="140" />
 
-# Recompdragon — Cobra Studio
+# Recompdragon
 
 **Configurador open-source (GUI + CLI) para o mouse Redragon Cobra M711 v3 no Linux e Windows**
 
@@ -23,21 +23,21 @@
   <tr>
     <td width="50%">
       <strong>Pointer &amp; DPI — Dark Mode</strong><br/>
-      <img src="docs/screenshots/pointer-dark.png" alt="Cobra Studio - Pointer & DPI Dark Mode" />
+      <img src="docs/screenshots/pointer-dark.png" alt="Recompdragon - Pointer & DPI Dark Mode" />
     </td>
     <td width="50%">
       <strong>Lighting &amp; RGB — Preview ao vivo</strong><br/>
-      <img src="docs/screenshots/rgb-dark.png" alt="Cobra Studio - Lighting & RGB Dark Mode" />
+      <img src="docs/screenshots/rgb-dark.png" alt="Recompdragon - Lighting & RGB Dark Mode" />
     </td>
   </tr>
   <tr>
     <td width="50%">
       <strong>Onboard Profiles — 5 Perfis na memória</strong><br/>
-      <img src="docs/screenshots/profiles-dark.png" alt="Cobra Studio - Onboard Profiles" />
+      <img src="docs/screenshots/profiles-dark.png" alt="Recompdragon - Onboard Profiles" />
     </td>
     <td width="50%">
       <strong>Light Mode (inspirado no OpenLogi)</strong><br/>
-      <img src="docs/screenshots/pointer-light.png" alt="Cobra Studio - Light Mode" />
+      <img src="docs/screenshots/pointer-light.png" alt="Recompdragon - Light Mode" />
     </td>
   </tr>
 </table>
@@ -63,7 +63,7 @@ O **Recompdragon** lê automaticamente a revisão USB (`bcdDevice`) do seu mouse
 
 ```
 ┌──────────────────────────────────────────────────────────┐
-│        Cobra Studio (Qt6 GUI)  /  cobra-m711 (CLI)       │
+│        Recompdragon (Qt6 GUI)  /  cobra-m711 (CLI)       │
 ├──────────────────────────────────────────────────────────┤
 │  cobra_m711.device (Transação atômica na flash interna)  │
 │    1. Unlock   → 02 F5 00                                │
@@ -79,7 +79,7 @@ O **Recompdragon** lê automaticamente a revisão USB (`bcdDevice`) do seu mouse
 
 - **Sem travar o cursor no Linux:** o mouse expõe 3 interfaces USB (`Interface 0` = cursor/cliques, `Interface 1` = teclado/macros, `Interface 2` = configuração proprietária). O backend Linux usa `libusb_set_auto_detach_kernel_driver` **exclusivamente na Interface 2**, mantendo o mouse 100% responsivo durante a leitura/gravação.
 - **Persistência na memória interna:** todas as configurações (5 perfis, 5 estágios de DPI com eixos X/Y independentes, 8 efeitos RGB, brilho, velocidade e polling rate) são gravadas diretamente na memória flash do mouse — não precisa deixar nada rodando em segundo plano.
-- **Zero dependências externas na CLI:** toda a comunicação USB/HID usa apenas `ctypes` + `libusb-1.0` (Linux) ou `hid.dll` (Windows). A interface gráfica **Cobra Studio** usa `PySide6` (Qt6).
+- **Zero dependências externas na CLI:** toda a comunicação USB/HID usa apenas `ctypes` + `libusb-1.0` (Linux) ou `hid.dll` (Windows). A interface gráfica **Recompdragon** usa `PySide6` (Qt6).
 
 Para o mapa completo de endereços de memória, pacotes hexadecimais e tabelas de sensor, leia [PROTOCOL.md](PROTOCOL.md).
 
@@ -92,7 +92,7 @@ Para o mapa completo de endereços de memória, pacotes hexadecimais e tabelas d
 - **Cor customizada, brilho (`1–3`) e velocidade (`1–8`)** com preview animado em tempo real sobre a foto real do mouse.
 - **Polling rate:** `125`, `250`, `500` ou `1000 Hz` por perfil.
 - **5 perfis internos** com troca instantânea e sincronização.
-- **Temas Dark & Light** no Cobra Studio.
+- **Temas Dark & Light** na interface gráfica.
 
 ---
 
@@ -100,8 +100,8 @@ Para o mapa completo de endereços de memória, pacotes hexadecimais e tabelas d
 
 ### 1. Windows (`.exe` pronto — sem instalar Python)
 Baixe na aba [**Releases**](https://github.com/maxdantas/recompdragon/releases):
-- **`CobraStudio-windows-x64.exe`** — Interface gráfica completa (basta dar duplo clique).
-- **`cobra-m711-cli-windows-x64.exe`** — Versão leve apenas terminal/CLI.
+- **`Recompdragon-windows-x64.exe`** — Interface gráfica completa (basta dar duplo clique).
+- **`recompdragon-cli-windows-x64.exe`** — Versão leve apenas terminal/CLI.
 
 *(Para compilar localmente no Windows: `.\packaging\windows\build-exe.ps1`)*
 
@@ -116,7 +116,7 @@ sudo apt install ./recompdragon_1.0.0_all.deb
 sudo apt install python3-pyside6.qtwidgets || pip install --user PySide6
 ```
 
-A regra `udev` (`/lib/udev/rules.d/99-redragon-cobra-m711.rules`) é instalada e recarregada automaticamente. Reconecte o mouse USB uma vez e rode `cobra-m711 gui`.
+A regra `udev` (`/lib/udev/rules.d/99-redragon-cobra-m711.rules`) é instalada e recarregada automaticamente. Reconecte o mouse USB uma vez e rode `recompdragon` (ou `cobra-m711 gui`).
 
 *(Para empacotar você mesmo: `bash packaging/deb/build-deb.sh`)*
 
@@ -127,11 +127,11 @@ Baixe o arquivo `recompdragon-1.0.0-1.noarch.rpm` nas [**Releases**](https://git
 
 ```bash
 sudo dnf install ./recompdragon-1.0.0-1*.noarch.rpm
-# Para a interface gráfica Cobra Studio:
+# Para a interface gráfica Recompdragon:
 sudo dnf install python3-pyside6
 ```
 
-Reconecte o mouse USB uma vez e execute `cobra-m711 gui`.
+Reconecte o mouse USB uma vez e execute `recompdragon`.
 
 ---
 
@@ -174,7 +174,9 @@ chmod +x linux/install-linux.sh
 ## Uso via Terminal (CLI)
 
 ```bash
-# Abrir a interface gráfica Cobra Studio
+# Abrir a interface gráfica Recompdragon
+recompdragon
+# ou
 cobra-m711 gui
 
 # Ler estado completo do mouse (ou em JSON)
